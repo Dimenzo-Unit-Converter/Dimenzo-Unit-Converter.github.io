@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dimenzo – The Ultimate Unit Converter</title>
+  <meta name="description" content="Dimenzo converts anything — 318+ units across 20 categories with maximum precision. Free on Android." />
+  <meta property="og:title" content="Dimenzo – The Ultimate Unit Converter" />
+  <meta property="og:description" content="318+ units · 20 categories · Maximum precision. Free on Android." />
+  <meta property="og:image" content="assets/icon.png" />
+  <meta name="theme-color" content="#0C1B2E" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0C1B2E;
+      --navy-mid:  #162840;
+      --navy-card: #1E3550;
+      --accent:    #6C8EBF;
+      --accent-hi: #9DC8EC;
+      --text:      #E8F0F8;
+      --text-muted:#8AAAC8;
+      --border:    rgba(255,255,255,0.07);
+      --radius:    18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      background: rgba(12, 27, 46, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.15rem; color: var(--text);
+      text-decoration: none;
+    }
+    .nav-brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent-hi); }
+
+    /* ── HERO ────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(108,142,191,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-icon {
+      width: 120px; height: 120px;
+      border-radius: 28px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+      margin: 0 auto 32px;
+      display: block;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--accent-hi); }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 560px; margin: 0 auto 40px;
+      font-weight: 400;
+    }
+    .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-play {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent-hi); color: var(--navy);
+      padding: 14px 28px; border-radius: 50px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 32px rgba(157,200,236,0.25);
+    }
+    .btn-play:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(157,200,236,0.35); }
+    .btn-play svg { width: 22px; height: 22px; }
+    .badge-stats {
+      margin-top: 48px;
+      display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+    }
+    .badge-stat { text-align: center; }
+    .badge-stat strong {
+      display: block; font-size: 1.8rem; font-weight: 800;
+      color: var(--accent-hi);
+    }
+    .badge-stat span { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+
+    /* ── FEATURES ────────────────────────────────────────────────────── */
+    section { padding: 96px 5%; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--text-muted); max-width: 520px;
+      font-size: 1rem; margin-bottom: 56px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--navy-mid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: border-color .25s, transform .25s;
+    }
+    .feature-card:hover {
+      border-color: rgba(157,200,236,0.25);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(157,200,236,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; font-size: 1.4rem;
+    }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── CATEGORIES ──────────────────────────────────────────────────── */
+    .categories-section { background: var(--navy-mid); }
+    .pill-grid {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .pill {
+      background: rgba(157,200,236,0.08);
+      border: 1px solid rgba(157,200,236,0.15);
+      color: var(--accent-hi);
+      padding: 8px 18px; border-radius: 50px;
+      font-size: 0.85rem; font-weight: 500;
+    }
+
+    /* ── CTA ─────────────────────────────────────────────────────────── */
+    .cta-section {
+      text-align: center;
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-card) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cta-section h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; margin-bottom: 12px; }
+    .cta-section p { color: var(--text-muted); margin-bottom: 36px; }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────── */
+    footer {
+      padding: 40px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      border-top: 1px solid var(--border);
+    }
+    footer p { color: var(--text-muted); font-size: 0.85rem; }
+    footer a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; }
+    footer a:hover { color: var(--accent-hi); }
+    .footer-links { display: flex; gap: 24px; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .badge-stats { gap: 24px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-brand" href="#">
+      <img src="assets/icon.png" alt="Dimenzo icon" />
+      Dimenzo
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <img class="hero-icon" src="assets/icon.png" alt="Dimenzo app icon" />
+      <h1>Convert <span>anything</span>.<br/>With precision.</h1>
+      <p>318+ units across 20 categories. Instant conversions, favourites, history, and a clean interface designed for everyday use.</p>
+      <div class="btn-group">
+        <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.labyrinthcode.dimenzo" target="_blank" rel="noopener">
+          <!-- Google Play icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.18 23.76c.3.18.66.2.98.06L14.93 12 3.18.18C2.86.04 2.5.06 2.2.24 1.86.44 1.66.82 1.66 1.23v21.54c0 .41.2.79.52.99zM16.54 13.41l2.7-1.56-2.7-1.56L14.93 12l1.61 1.41zM4.14 22.4l9.6-9.6-1.2-1.2L4.14 22.4zM13.74 10.4l1.2-1.2-9.6-9.6 8.4 10.8z"/>
+          </svg>
+          Get it on Google Play
+        </a>
+      </div>
+      <div class="badge-stats">
+        <div class="badge-stat"><strong>318+</strong><span>Units</span></div>
+        <div class="badge-stat"><strong>20</strong><span>Categories</span></div>
+        <div class="badge-stat"><strong>Free</strong><span>Always</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <p class="section-label">Why Dimenzo</p>
+    <h2 class="section-title">Built for precision.<br/>Designed for speed.</h2>
+    <p class="section-sub">Every feature is crafted to get you the answer you need in as few taps as possible.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Conversion</h3>
+        <p>Results update in real-time as you type. No buttons to press, no lag.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Maximum Precision</h3>
+        <p>Up to 15 significant figures. Base-unit architecture eliminates cascading rounding errors.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Universal Search</h3>
+        <p>Search any unit by name or symbol across all 20 categories instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3>Favourites</h3>
+        <p>Pin your most-used conversions so they're always one tap away.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🕘</div>
+        <h3>History</h3>
+        <p>Your last 50 conversions are saved automatically. Never lose a result.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌙</div>
+        <h3>Dark & Light Modes</h3>
+        <p>System-aware theming with a hand-crafted dark mode that's easy on the eyes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories" class="categories-section">
+    <p class="section-label">Coverage</p>
+    <h2 class="section-title">20 categories.<br/>One app.</h2>
+    <p class="section-sub">From everyday cooking conversions to engineering-grade unit analysis.</p>
+    <div class="pill-grid">
+      <span class="pill">📏 Length</span>
+      <span class="pill">⚖️ Mass</span>
+      <span class="pill">🌡️ Temperature</span>
+      <span class="pill">⏱️ Time</span>
+      <span class="pill">🚀 Speed</span>
+      <span class="pill">📐 Area</span>
+      <span class="pill">🧊 Volume</span>
+      <span class="pill">⚡ Energy</span>
+      <span class="pill">💪 Force</span>
+      <span class="pill">🔋 Power</span>
+      <span class="pill">🌀 Pressure</span>
+      <span class="pill">📡 Frequency</span>
+      <span class="pill">💾 Data Storage</span>
+      <span class="pill">📶 Data Transfer</span>
+      <span class="pill">⛽ Fuel Economy</span>
+      <span class="pill">🎚️ Angle</span>
+      <span class="pill">💡 Illuminance</span>
+      <span class="pill">🔊 Sound</span>
+      <span class="pill">🍳 Cooking</span>
+      <span class="pill">💊 Density</span>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Ready to convert?</h2>
+    <p>Free to download. No account required.</p>
+    <div class="btn-group">
+      <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.labyrinthcode.dimenzo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3.18 23.76c.3.18.66.2.98.06L14.93 12 3.18.18C2.86.04 2.5.06 2.2.24 1.86.44 1.66.82 1.66 1.23v21.54c0 .41.2.79.52.99zM16.54 13.41l2.7-1.56-2.7-1.56L14.93 12l1.61 1.41zM4.14 22.4l9.6-9.6-1.2-1.2L4.14 22.4zM13.74 10.4l1.2-1.2-9.6-9.6 8.4 10.8z"/>
+        </svg>
+        Get it on Google Play
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 LabyrinthCode. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="mailto:support@labyrinthcode.com">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>

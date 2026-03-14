@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Dimenzo</title>
+  <meta name="description" content="Privacy Policy for the Dimenzo unit converter app." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:      #0C1B2E;
+      --navy-mid:  #162840;
+      --accent-hi: #9DC8EC;
+      --text:      #E8F0F8;
+      --text-muted:#8AAAC8;
+      --border:    rgba(255,255,255,0.07);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 10px;
+      padding: 0 5%; height: 64px;
+      background: rgba(12, 27, 46, 0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav a {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text);
+      font-weight: 700; font-size: 1rem;
+    }
+    nav img { width: 30px; height: 30px; border-radius: 7px; }
+    nav .sep { color: var(--text-muted); margin: 0 6px; }
+    nav .page-title { color: var(--text-muted); font-weight: 400; font-size: 0.9rem; }
+
+    /* ── CONTENT ── */
+    .wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 72px 5% 96px;
+    }
+    .meta {
+      font-size: 0.8rem; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: .08em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .effective-date {
+      font-size: 0.85rem; color: var(--text-muted); margin-bottom: 48px;
+    }
+    h2 {
+      font-size: 1.2rem; font-weight: 700;
+      margin: 40px 0 12px;
+      color: var(--accent-hi);
+    }
+    p { margin-bottom: 14px; font-size: 0.97rem; }
+    ul {
+      margin: 0 0 14px 20px;
+      font-size: 0.97rem;
+    }
+    ul li { margin-bottom: 6px; }
+    a { color: var(--accent-hi); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .card {
+      background: var(--navy-mid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin: 20px 0;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 5%;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--text-muted); }
+    footer a:hover { color: var(--accent-hi); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">
+      <img src="assets/icon.png" alt="Dimenzo" />
+      Dimenzo
+    </a>
+    <span class="sep">/</span>
+    <span class="page-title">Privacy Policy</span>
+  </nav>
+
+  <div class="wrapper">
+    <p class="meta">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="effective-date">Effective date: March 14, 2025 &nbsp;·&nbsp; Last updated: March 14, 2025</p>
+
+    <p>
+      LabyrinthCode ("we", "us", or "our") operates the <strong>Dimenzo</strong> mobile application
+      (the "App"). This page informs you of our policies regarding the collection, use, and
+      disclosure of information when you use our App. By using Dimenzo you agree to the
+      collection and use of information in accordance with this policy.
+    </p>
+
+    <hr />
+
+    <h2>1. Information We Do Not Collect</h2>
+    <p>
+      Dimenzo does <strong>not</strong> require you to create an account, sign in, or provide any
+      personal information such as your name, email address, or phone number. No personally
+      identifiable information is collected or stored by us directly.
+    </p>
+
+    <h2>2. Information Collected Automatically</h2>
+    <p>
+      To improve the App and ensure stability, we use the following third-party services that
+      may collect certain data automatically:
+    </p>
+
+    <div class="card">
+      <p><strong>Firebase Analytics (Google LLC)</strong></p>
+      <p>
+        We use Firebase Analytics to understand how users interact with the App — for example,
+        which categories are used most and which features are opened. This data is aggregated and
+        anonymous; it cannot be used to identify you personally.
+      </p>
+      <p>Data collected may include: device type, operating system version, app version, country,
+         language, session duration, and in-app events (e.g. "category_opened").</p>
+      <p><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy →</a></p>
+    </div>
+
+    <div class="card">
+      <p><strong>Firebase Crashlytics (Google LLC)</strong></p>
+      <p>
+        Crashlytics automatically collects crash reports when the App encounters an unexpected
+        error. These reports help us diagnose and fix bugs quickly. Reports may include device
+        state, stack traces, and the sequence of events leading up to the crash.
+      </p>
+      <p>No personally identifiable information is included in crash reports.</p>
+      <p><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy →</a></p>
+    </div>
+
+    <div class="card">
+      <p><strong>Google AdMob (Google LLC)</strong></p>
+      <p>
+        The App displays banner advertisements provided by Google AdMob. AdMob may collect and
+        use data about your device and interests to serve relevant ads. This may include your
+        device's advertising identifier (GAID on Android), IP address, and general location
+        (country / region level).
+      </p>
+      <p>
+        You can opt out of personalised advertising at any time in your device settings:<br />
+        <em>Settings → Privacy → Ads → Opt out of Ads Personalisation</em>
+      </p>
+      <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a></p>
+    </div>
+
+    <h2>3. How We Use Collected Information</h2>
+    <ul>
+      <li>To monitor and improve App stability (Crashlytics)</li>
+      <li>To understand how features are used and guide future development (Analytics)</li>
+      <li>To display advertisements that support free access to the App (AdMob)</li>
+    </ul>
+
+    <h2>4. Data Sharing</h2>
+    <p>
+      We do not sell, trade, or otherwise transfer your information to outside parties.
+      Data collected by the third-party services listed above (Google Firebase and Google AdMob)
+      is governed by Google's own privacy policies and terms of service. We have no access to
+      the raw data collected by these services beyond aggregated, anonymised reports.
+    </p>
+
+    <h2>5. Data Retention</h2>
+    <p>
+      Analytics and crash data is retained by Google for up to 14 months (Firebase Analytics
+      default) and then automatically deleted. We do not store any user data on our own servers.
+    </p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      The App is not directed to children under the age of 13. We do not knowingly collect
+      personal information from children under 13. If you are a parent or guardian and believe
+      your child has provided us with information, please contact us and we will take steps to
+      remove that information.
+    </p>
+
+    <h2>7. Your Rights</h2>
+    <p>Depending on your location you may have the right to:</p>
+    <ul>
+      <li>Access the data held about you by our third-party providers (via their respective privacy portals)</li>
+      <li>Request deletion of data associated with your advertising identifier</li>
+      <li>Opt out of personalised advertising via your device's ad settings</li>
+    </ul>
+
+    <h2>8. Links to Other Sites</h2>
+    <p>
+      The App may contain links to external websites. We have no control over and assume no
+      responsibility for the content, privacy policies, or practices of any third-party sites.
+    </p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. Any changes will be posted on this
+      page with an updated "Last updated" date. We encourage you to review this page periodically.
+      Continued use of the App after changes are posted constitutes your acceptance of the
+      updated policy.
+    </p>
+
+    <h2>10. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy, please contact us at:<br />
+      <a href="mailto:support@labyrinthcode.com">support@labyrinthcode.com</a>
+    </p>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 LabyrinthCode &nbsp;·&nbsp; <a href="index.html">Home</a></p>
+  </footer>
+
+</body>
+</html>
